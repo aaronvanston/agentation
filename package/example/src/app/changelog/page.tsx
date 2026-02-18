@@ -30,6 +30,30 @@ function isMajorVersion(version: string): boolean {
 
 const releases: Release[] = [
   {
+    version: "2.2.2",
+    date: "February 18, 2026",
+    changes: [
+      {
+        type: "fixed",
+        text: (
+          <>
+            React component detection now treats <code>*.localhost</code> as local
+            development hosts (RFC 6761), so subdomain workflows like{" "}
+            <a
+              href="https://github.com/vercel-labs/portless"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="styled-link"
+            >
+              Portless
+            </a>{" "}
+            work out of the box
+          </>
+        ),
+      },
+    ],
+  },
+  {
     version: "2.2.1",
     date: "February 11, 2026",
     changes: [
