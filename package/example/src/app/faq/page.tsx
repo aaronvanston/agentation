@@ -44,7 +44,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Does it detect React components?",
-        answer: "Yes. On React pages, Agentation traverses the fiber tree to find the component hierarchy for each annotated element. You'll see component names like <code>&lt;App&gt; &lt;Dashboard&gt; &lt;Button&gt;</code> in tooltips and output. This helps agents find the exact component file to edit. You can configure detection mode (Filtered, Smart, All, or Off) in settings."
+        answer: "Yes. On React pages, Agentation traverses the fiber tree to find the component hierarchy for each annotated element. You'll see component names like <code>&lt;App&gt; &lt;Dashboard&gt; &lt;Button&gt;</code> in tooltips and output. This helps agents find the exact component file to edit. React detection works on local dev hosts including <code>localhost</code>, <code>*.localhost</code>, and <code>*.local</code>. You can configure detection mode (Filtered, Smart, All, or Off) in settings."
       },
       {
         question: "Can I annotate text selections?",
