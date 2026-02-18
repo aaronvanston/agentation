@@ -76,7 +76,6 @@ import {
   originalSetTimeout,
   originalSetInterval,
 } from "../../utils/freeze-animations";
-import { isLocalDevelopmentHostname } from "../../utils/local-hostname";
 
 import type { Annotation } from "../../types";
 import styles from "./styles.module.scss";
@@ -657,10 +656,14 @@ export function PageFeedbackToolbarCSS({
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [showEntranceAnimation, setShowEntranceAnimation] = useState(false);
 
-  // React detection is restricted to local development hosts.
+  // Check if running on localhost - React detection only works locally
   const isLocalhost =
     typeof window !== "undefined" &&
-    isLocalDevelopmentHostname(window.location.hostname);
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "0.0.0.0" ||
+      window.location.hostname.endsWith(".local") ||
+      window.location.hostname.endsWith(".localhost"));
 
   // Effective React mode - derived from outputDetail when enabled
   const effectiveReactMode: ReactComponentMode =
@@ -3306,7 +3309,7 @@ export function PageFeedbackToolbarCSS({
                       <Tooltip
                         content={
                           !isLocalhost
-                            ? "Disabled — production builds minify component names, making detection unreliable. Use localhost (including app.localhost) in development mode."
+                            ? "Disabled — production builds minify component names, making detection unreliable. Use on localhost in development mode."
                             : "Include React component names in annotations"
                         }
                       >
